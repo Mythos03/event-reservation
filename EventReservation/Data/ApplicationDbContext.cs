@@ -1,0 +1,12 @@
+﻿using EventReservation_BE.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace EventReservation_BE.Data;
+
+public class ApplicationDbContext : DbContext
+{
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
+    {}
+    
+    public DbSet<Event> Events { get; set; }
+}

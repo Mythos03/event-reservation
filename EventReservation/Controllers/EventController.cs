@@ -1,0 +1,46 @@
+﻿using EventReservation_BE.Data;
+using EventReservation_BE.Models;
+using EventReservation_BE.Services;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace EventReservation_BE.Controllers;
+
+[Route("api/[controller]")]
+[ApiController]
+public class EventController : ControllerBase
+{
+    private readonly IEventService _eventService;
+
+    public EventController(IEventService eventService)
+    {
+        _eventService = eventService;
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<IEnumerable<Event>>> GetEvents()
+    {
+        var events = await _eventService.GetEventsAsync();
+        return Ok(events);
+    }
+    
+    [HttpGet("{id}")]
+    public async Task<ActionResult<Event>> GetEvent(int id)
+    {
+        var @event = await _eventService.GetEventByIdAsync(id);
+
+        if (@event == null)
+        {
+            return NotFound();
+        }
+        
+        return Ok(@event);
+    }
+    
+    [HttpPost]
+    public async Task<ActionResult<Event>> PostEvent(Event @event)
+    {
+        var createdEvent = await _eventService.CreateEventAsync(@event);
+        return CreatedAtAction(nameof(GetEvent), new {id = createdEvent.Id}, createdEvent);
+    }
+}
