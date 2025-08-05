@@ -17,7 +17,7 @@ public class EventRepository : IEventRepository
         return await _context.Events.ToListAsync();
     }
 
-    public async Task<Event?> GetByIdAsync(int id)
+    public async Task<Event?> GetByIdAsync(Guid id)
     {
         return await _context.Events.FindAsync(id);
     }

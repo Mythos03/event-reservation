@@ -14,5 +14,5 @@ public class Event
     
     public string? Description { get; set; }
     
-    
+    public ICollection<Seat> Seats { get; set; } = new List<Seat>();
 }

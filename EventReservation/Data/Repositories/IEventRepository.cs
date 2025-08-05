@@ -6,7 +6,7 @@ public interface IEventRepository
 {
     Task<IEnumerable<Event>> GetAllAsync();
     
-    Task<Event?> GetByIdAsync(int id);
+    Task<Event?> GetByIdAsync(Guid id);
     
     Task AddAsync(Event @event);
 }
