@@ -1,4 +1,5 @@
-﻿using EventReservation_BE.Models;
+﻿using EventReservation_BE.DTOs;
+using EventReservation_BE.Models;
 
 namespace EventReservation_BE.Services;
 
@@ -8,5 +9,5 @@ public interface IEventService
     
     Task<Event?> GetEventByIdAsync(Guid id);
     
-    Task<Event> CreateEventAsync(Event @event);
+    Task<Event> CreateEventAsync(EventRequestDto @event);
 }

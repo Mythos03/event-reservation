@@ -1,4 +1,5 @@
 ﻿using EventReservation_BE.Data;
+using EventReservation_BE.DTOs;
 using EventReservation_BE.Models;
 using EventReservation_BE.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -38,7 +39,7 @@ public class EventController : ControllerBase
     }
     
     [HttpPost]
-    public async Task<ActionResult<Event>> PostEvent(Event @event)
+    public async Task<ActionResult<Event>> PostEvent(EventRequestDto @event)
     {
         var createdEvent = await _eventService.CreateEventAsync(@event);
         return CreatedAtAction(nameof(GetEvent), new {id = createdEvent.Id}, createdEvent);

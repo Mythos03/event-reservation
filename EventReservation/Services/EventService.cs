@@ -1,4 +1,6 @@
 ﻿using EventReservation_BE.Data.Repositories;
+using EventReservation_BE.DTOs;
+using EventReservation_BE.Mappers;
 using EventReservation_BE.Models;
 
 namespace EventReservation_BE.Services;
@@ -22,8 +24,9 @@ public class EventService : IEventService
         return await _eventRepository.GetByIdAsync(id);
     }
 
-    public async Task<Event> CreateEventAsync(Event @event)
+    public async Task<Event> CreateEventAsync(EventRequestDto eventRequestDto)
     {
+        var @event = EventMapper.MapToEvent(eventRequestDto);
         await _eventRepository.AddAsync(@event);
         return @event;
     }
