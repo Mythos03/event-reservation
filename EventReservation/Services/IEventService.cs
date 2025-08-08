@@ -9,5 +9,5 @@ public interface IEventService
     
     Task<Event?> GetEventByIdAsync(Guid id);
     
-    Task<Event> CreateEventAsync(EventRequestDto @event);
+    Task<EventResponseDto> CreateEventAsync(EventRequestDto @event);
 }

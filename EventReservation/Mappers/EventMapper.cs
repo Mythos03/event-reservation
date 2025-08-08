@@ -11,8 +11,19 @@ public class EventMapper
         {
             Id = Guid.NewGuid(),
             Name = dto.Name,
-            EventDate = dto.EventDate,
             Description = dto.Description
+        };
+    }
+    
+    public static EventResponseDto MapToEventResponseDto(Event @event)
+    {
+        return new EventResponseDto
+        {
+            Id = @event.Id,
+            Name = @event.Name,
+            Description = @event.Description,
+            EventDate = @event.EventDate,
+            Seats = @event.Seats.Select(SeatMapper.MapToSeatResponseDto)
         };
     }
 }

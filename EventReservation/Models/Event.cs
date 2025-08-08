@@ -10,7 +10,7 @@ public class Event
     [Required]
     public string Name { get; set; }
     
-    public DateTime EventDate { get; set; }
+    public DateTime EventDate = DateTime.Now;
     
     public string? Description { get; set; }
     

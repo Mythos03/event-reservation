@@ -26,26 +26,26 @@ public class EventService : IEventService
         return await _eventRepository.GetByIdAsync(id);
     }
 
-    public async Task<Event> CreateEventAsync(EventRequestDto eventRequestDto)
+    public async Task<EventResponseDto> CreateEventAsync(EventRequestDto eventRequestDto)
     {
-        var @event = EventMapper.MapToEvent(eventRequestDto);
+        var newEvent = EventMapper.MapToEvent(eventRequestDto);
         
-        List<Seat> seats = new();
+        List<Seat> seats = [];
 
-        for (int i = 0; i <= eventRequestDto.SeatsToCreate; i++)
+        for (var i = 0; i <= eventRequestDto.SeatsToCreate; i++)
         {
             seats.Add(new Seat
             {
-                EventId = @event.Id,
+                EventId = newEvent.Id,
                 SeatNumber = i+1,
                 IsReserved = false,
-                Event = @event,
+                Event = newEvent,
                 Id = Guid.NewGuid()
             });
         }
         
-        await _eventRepository.AddAsync(@event);
-        await _seatService.CreateRangeAsync(seats);
-        return @event;
+        await _eventRepository.AddAsync(newEvent);
+        await _seatService.CreateSeatRangeAsync(seats);
+        return EventMapper.MapToEventResponseDto(newEvent);
     }
 }

@@ -1,4 +1,5 @@
-﻿using EventReservation_BE.Models;
+﻿using EventReservation_BE.DTOs;
+using EventReservation_BE.Models;
 using EventReservation_BE.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -20,5 +21,12 @@ public class SeatController : ControllerBase
     {
         var seats = await _seatService.GetAllByEventIdAsync(eventId);
         return Ok(seats);
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<Seat>> PostSeat(SeatRequestDto seatRequestDto)
+    {
+        Seat createdSeat = await _seatService.CreateSeatAsync(seatRequestDto);
+        return CreatedAtAction(nameof(GetSeatsByEventId), new {eventId = seatRequestDto.EventId}, createdSeat);
     }
 }

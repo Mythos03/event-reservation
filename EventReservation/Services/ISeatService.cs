@@ -1,4 +1,5 @@
-﻿using EventReservation_BE.Models;
+﻿using EventReservation_BE.DTOs;
+using EventReservation_BE.Models;
 
 namespace EventReservation_BE.Services;
 
@@ -8,9 +9,9 @@ public interface ISeatService
     
     Task<Seat?> GetByIdAsync(Guid id);
     
-    Task CreateAsync(Seat seat);
+    Task<Seat> CreateSeatAsync(SeatRequestDto seatRequestDto);
     
-    Task CreateRangeAsync(IEnumerable<Seat> seats);
+    Task CreateSeatRangeAsync(IEnumerable<Seat> seats);
     
     Task UpdateAsync(Seat seat);
 }

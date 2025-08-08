@@ -1,4 +1,6 @@
 ﻿using EventReservation_BE.Data.Repositories;
+using EventReservation_BE.DTOs;
+using EventReservation_BE.Mappers;
 using EventReservation_BE.Models;
 
 namespace EventReservation_BE.Services;
@@ -22,12 +24,14 @@ public class SeatService : ISeatService
         return await _seatRepository.GetByIdAsync(id);
     }
 
-    public async Task CreateAsync(Seat seat)
+    public async Task<Seat> CreateSeatAsync(SeatRequestDto seatRequestDto)
     {
-        await _seatRepository.AddAsync(seat);
+        var newSeat = SeatMapper.MapToSeat(seatRequestDto);
+        await _seatRepository.AddAsync(newSeat);
+        return newSeat;
     }
 
-    public async Task CreateRangeAsync(IEnumerable<Seat> seats)
+    public async Task CreateSeatRangeAsync(IEnumerable<Seat> seats)
     {
         await _seatRepository.AddRangeAsync(seats);
     }

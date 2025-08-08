@@ -39,7 +39,7 @@ public class EventController : ControllerBase
     }
     
     [HttpPost]
-    public async Task<ActionResult<Event>> PostEvent(EventRequestDto @event)
+    public async Task<ActionResult<EventResponseDto>> PostEvent(EventRequestDto @event)
     {
         var createdEvent = await _eventService.CreateEventAsync(@event);
         return CreatedAtAction(nameof(GetEvent), new {id = createdEvent.Id}, createdEvent);
