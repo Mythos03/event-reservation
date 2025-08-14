@@ -11,4 +11,6 @@ public class ApplicationDbContext : DbContext
     public DbSet<Event> Events { get; set; }
     
     public DbSet<Seat> Seats { get; set; }
+    
+    public DbSet<Reservation> Reservations { get; set; }
 }

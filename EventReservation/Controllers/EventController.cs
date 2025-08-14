@@ -25,7 +25,7 @@ public class EventController : ControllerBase
         return Ok(events);
     }
     
-    [HttpGet("{id}")]
+    [HttpGet("{id:guid}")]
     public async Task<ActionResult<Event>> GetEvent(Guid id)
     {
         var @event = await _eventService.GetEventByIdAsync(id);

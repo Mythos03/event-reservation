@@ -1,0 +1,35 @@
+﻿using EventReservation_BE.Data.Repositories;
+using EventReservation_BE.DTOs;
+using EventReservation_BE.Mappers;
+using EventReservation_BE.Models;
+
+namespace EventReservation_BE.Services;
+
+public class ReservationService : IReservationService
+{
+    private readonly IReservationRepository _reservationRepository;
+    
+    public ReservationService(IReservationRepository reservationRepository)
+    {
+        _reservationRepository = reservationRepository;
+    }
+    
+    public async Task<IEnumerable<ReservationResponseDto>> GetAllByEventIdAsync(Guid eventId)
+    {
+        var reservations = await _reservationRepository.GetAllByEventIdAsync(eventId);
+        return reservations.Select(ReservationMapper.MapToReservationResponseDto);
+    }
+
+    public async Task<Reservation?> GetByIdAsync(Guid id)
+    {
+        return await _reservationRepository.GetByIdAsync(id);
+    }
+
+    public async Task<ReservationResponseDto> CreateReservationAsync(ReservationRequestDto reservationRequestDto)
+    {
+        var newReservation = ReservationMapper.MapToReservation(reservationRequestDto);
+        
+        await _reservationRepository.AddAsync(newReservation);
+        return ReservationMapper.MapToReservationResponseDto(newReservation);
+    }
+}

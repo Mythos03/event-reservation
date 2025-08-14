@@ -1,0 +1,14 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace EventReservation_BE.Models;
+
+public class Reservation
+{
+    [Key]
+    public Guid Id { get; set; } = Guid.NewGuid();
+    
+    public DateTime ReservationDate { get; set; }
+    
+    public Guid SeatId { get; set; }
+    public Seat Seat { get; set; }
+}
