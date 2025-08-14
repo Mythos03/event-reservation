@@ -9,9 +9,9 @@ public class EventMapper
     {
         return new Event
         {
-            Id = Guid.NewGuid(),
             Name = dto.Name,
-            Description = dto.Description
+            Description = dto.Description,
+            EventDate = DateTime.UtcNow,
         };
     }
     

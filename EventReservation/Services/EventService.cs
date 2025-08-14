@@ -32,7 +32,7 @@ public class EventService : IEventService
         
         List<Seat> seats = [];
 
-        for (var i = 0; i <= eventRequestDto.SeatsToCreate; i++)
+        for (var i = 0; i < eventRequestDto.SeatsToCreate; i++)
         {
             seats.Add(new Seat
             {
@@ -44,8 +44,9 @@ public class EventService : IEventService
             });
         }
         
+        newEvent.Seats = seats;
+        
         await _eventRepository.AddAsync(newEvent);
-        await _seatService.CreateSeatRangeAsync(seats);
         return EventMapper.MapToEventResponseDto(newEvent);
     }
 }

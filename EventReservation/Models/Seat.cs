@@ -5,7 +5,7 @@ namespace EventReservation_BE.Models;
 public class Seat
 {
     [Key]
-    public Guid Id { get; set; }
+    public Guid Id { get; set; } = Guid.NewGuid();
     
     public int SeatNumber { get; set; }
     public bool IsReserved { get; set; }

@@ -1,16 +1,17 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
 
 namespace EventReservation_BE.Models;
 
 public class Event
 {
     [Key]
-    public Guid Id { get; set; }
+    public Guid Id { get; set; } = Guid.NewGuid();
     
     [Required]
     public string Name { get; set; }
     
-    public DateTime EventDate = DateTime.Now;
+    public DateTime EventDate { get; set; }
     
     public string? Description { get; set; }
     
