@@ -8,10 +8,12 @@ namespace EventReservation_BE.Services;
 public class ReservationService : IReservationService
 {
     private readonly IReservationRepository _reservationRepository;
+    private readonly ISeatService _seatService;
     
-    public ReservationService(IReservationRepository reservationRepository)
+    public ReservationService(IReservationRepository reservationRepository, ISeatService seatService)
     {
         _reservationRepository = reservationRepository;
+        _seatService = seatService;
     }
     
     public async Task<IEnumerable<ReservationResponseDto>> GetAllByEventIdAsync(Guid eventId)
@@ -28,6 +30,10 @@ public class ReservationService : IReservationService
     public async Task<ReservationResponseDto> CreateReservationAsync(ReservationRequestDto reservationRequestDto)
     {
         var newReservation = ReservationMapper.MapToReservation(reservationRequestDto);
+        
+        var seat = await _seatService.GetByIdAsync(reservationRequestDto.SeatId);
+        seat!.IsReserved = true;
+        await _seatService.UpdateAsync(seat);
         
         await _reservationRepository.AddAsync(newReservation);
         return ReservationMapper.MapToReservationResponseDto(newReservation);

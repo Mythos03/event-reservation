@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EventReservation-BE")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e1dce347d2243115c78cf324555d5b75e83ddd10")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b949682a6e0d560786d6782093cc341b6da36b1d")]
 [assembly: System.Reflection.AssemblyProductAttribute("EventReservation-BE")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EventReservation-BE")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
