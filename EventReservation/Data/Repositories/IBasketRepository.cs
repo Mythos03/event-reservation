@@ -9,4 +9,6 @@ public interface IBasketRepository
     Task AddBasketAsync(Basket basket);
     
     Task UpdateBasketAsync(Basket basket);
+    
+    Task DeleteBasketAsync(Basket basket);
 }

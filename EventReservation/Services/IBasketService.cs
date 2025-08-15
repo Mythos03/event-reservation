@@ -9,4 +9,6 @@ public interface IBasketService
     Task<BasketResponseDto> CreateBasketAsync(BasketRequestDto basketRequestDto);
     
     Task AddSeatsToBasketAsync(AddSeatsToBasketDto addSeatsToBasketDto);
+    
+    Task<List<ReservationResponseDto>> ReserveSeatsInBasket(Guid basketId);
 }

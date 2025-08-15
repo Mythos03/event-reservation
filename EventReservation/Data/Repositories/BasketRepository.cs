@@ -27,4 +27,10 @@ public class BasketRepository : IBasketRepository
         _context.Baskets.Update(basket);
         await _context.SaveChangesAsync();
     }
+
+    public async Task DeleteBasketAsync(Basket basket)
+    {
+        _context.Baskets.Remove(basket);
+        await _context.SaveChangesAsync();
+    }
 }

@@ -9,11 +9,13 @@ public class BasketService : IBasketService
 {
     private readonly IBasketRepository _basketRepository;
     private readonly ISeatService _seatService;
+    private readonly IReservationService _reservationService;
     
-    public BasketService(IBasketRepository basketRepository, ISeatService seatService)
+    public BasketService(IBasketRepository basketRepository, ISeatService seatService, IReservationService reservationService)
     {
         _basketRepository = basketRepository;
         _seatService = seatService;
+        _reservationService = reservationService;
     }
     
     public async Task<BasketResponseDto?> GetBasketAsync(Guid id)
@@ -63,5 +65,38 @@ public class BasketService : IBasketService
             basket.Seats.Add(seat);
         }
         await _basketRepository.UpdateBasketAsync(basket);
+    }
+
+    public async Task<List<ReservationResponseDto>> ReserveSeatsInBasket(Guid basketId)
+    {
+        var basket = await _basketRepository.GetBasketAsync(basketId);
+
+        if (basket == null)
+        {
+            throw new ArgumentException("Basket not found", nameof(basketId));
+        }
+
+        var createdReservations = new List<ReservationResponseDto>();
+        
+        var seatsToReserve = basket.Seats.ToList();
+
+        foreach (var seat in seatsToReserve)
+        {
+            var reservationRequest = new ReservationRequestDto
+            {
+                SeatId = seat.Id,
+            };
+            
+            var newReservation = await _reservationService.CreateReservationAsync(reservationRequest);
+            createdReservations.Add(newReservation);
+            
+            seat.BasketId = null;
+            seat.SeatStatus = SeatStatus.RESERVED;
+            await _seatService.UpdateAsync(seat);
+        }
+        
+        await _basketRepository.DeleteBasketAsync(basket);
+
+        return createdReservations;
     }
 }
