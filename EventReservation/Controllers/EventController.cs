@@ -1,9 +1,7 @@
-﻿using EventReservation_BE.Data;
-using EventReservation_BE.DTOs;
+﻿using EventReservation_BE.DTOs;
 using EventReservation_BE.Models;
 using EventReservation_BE.Services;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace EventReservation_BE.Controllers;
 

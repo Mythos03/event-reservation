@@ -1,8 +1,10 @@
-﻿namespace EventReservation_BE.DTOs;
+﻿using EventReservation_BE.Enums;
+
+namespace EventReservation_BE.DTOs;
 
 public class SeatResponseDto
 {
     public Guid Id { get; set; }
     public int SeatNumber { get; set; }
-    public bool IsReserved { get; set; }
+    public SeatStatus SeatStatus { get; set; }
 }

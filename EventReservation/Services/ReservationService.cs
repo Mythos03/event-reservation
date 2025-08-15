@@ -1,5 +1,6 @@
 ﻿using EventReservation_BE.Data.Repositories;
 using EventReservation_BE.DTOs;
+using EventReservation_BE.Enums;
 using EventReservation_BE.Mappers;
 using EventReservation_BE.Models;
 
@@ -32,7 +33,7 @@ public class ReservationService : IReservationService
         var newReservation = ReservationMapper.MapToReservation(reservationRequestDto);
         
         var seat = await _seatService.GetByIdAsync(reservationRequestDto.SeatId);
-        seat!.IsReserved = true;
+        seat!.SeatStatus = SeatStatus.RESERVED;
         await _seatService.UpdateAsync(seat);
         
         await _reservationRepository.AddAsync(newReservation);

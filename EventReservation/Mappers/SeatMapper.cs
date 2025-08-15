@@ -1,4 +1,5 @@
 ﻿using EventReservation_BE.DTOs;
+using EventReservation_BE.Enums;
 using EventReservation_BE.Models;
 
 namespace EventReservation_BE.Mappers;
@@ -12,7 +13,7 @@ public class SeatMapper
             Id = Guid.NewGuid(),
             SeatNumber = dto.SeatNumber,
             EventId = dto.EventId,
-            IsReserved = false,
+            SeatStatus = SeatStatus.FREE,
         };
     }
     
@@ -22,7 +23,7 @@ public class SeatMapper
         {
             Id = @seat.Id,
             SeatNumber = @seat.SeatNumber,
-            IsReserved = @seat.IsReserved,
+            SeatStatus = @seat.SeatStatus,
         };
     }
 }

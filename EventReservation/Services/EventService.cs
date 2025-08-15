@@ -1,5 +1,6 @@
 ﻿using EventReservation_BE.Data.Repositories;
 using EventReservation_BE.DTOs;
+using EventReservation_BE.Enums;
 using EventReservation_BE.Mappers;
 using EventReservation_BE.Models;
 
@@ -38,7 +39,7 @@ public class EventService : IEventService
             {
                 EventId = newEvent.Id,
                 SeatNumber = i+1,
-                IsReserved = false,
+                SeatStatus = SeatStatus.FREE,
                 Event = newEvent,
                 Id = Guid.NewGuid()
             });

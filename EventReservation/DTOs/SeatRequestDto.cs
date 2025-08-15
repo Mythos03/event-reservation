@@ -1,4 +1,6 @@
-﻿namespace EventReservation_BE.DTOs;
+﻿using EventReservation_BE.Enums;
+
+namespace EventReservation_BE.DTOs;
 
 public class SeatRequestDto
 {
@@ -6,5 +8,5 @@ public class SeatRequestDto
     
     public Guid EventId { get; set; }
     
-    public bool IsReserved { get; set; }
+    public SeatStatus SeatStatus { get; set; }
 }
