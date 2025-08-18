@@ -34,6 +34,7 @@ public class ReservationService : IReservationService
         
         var seat = await _seatService.GetByIdAsync(reservationRequestDto.SeatId);
         seat!.SeatStatus = SeatStatus.RESERVED;
+        seat.BasketId = null;
         await _seatService.UpdateAsync(seat);
         
         await _reservationRepository.AddAsync(newReservation);

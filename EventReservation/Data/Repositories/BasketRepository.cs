@@ -1,4 +1,5 @@
 ﻿using EventReservation_BE.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace EventReservation_BE.Data.Repositories;
 
@@ -13,7 +14,9 @@ public class BasketRepository : IBasketRepository
     
     public async Task<Basket?> GetBasketAsync(Guid id)
     {
-        return await _context.Baskets.FindAsync(id);
+        return await _context.Baskets
+            .Include(b => b.Seats)
+            .FirstOrDefaultAsync(b => b.Id == id);
     }
 
     public async Task AddBasketAsync(Basket basket)
