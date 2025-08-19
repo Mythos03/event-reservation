@@ -2,6 +2,7 @@ using EventReservation_BE.Data;
 using EventReservation_BE.Data.Repositories;
 using EventReservation_BE.Services;
 using Microsoft.EntityFrameworkCore;
+using TickerQ.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +23,8 @@ builder.Services.AddScoped<IBasketService, BasketService>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddTickerQ();
 
 var app = builder.Build();
 
