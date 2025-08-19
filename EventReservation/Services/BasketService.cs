@@ -2,6 +2,7 @@
 using EventReservation_BE.DTOs;
 using EventReservation_BE.Enums;
 using EventReservation_BE.Mappers;
+using EventReservation_BE.Models;
 
 namespace EventReservation_BE.Services;
 
@@ -28,16 +29,25 @@ public class BasketService : IBasketService
     {
         var newBasket = BasketMapper.MapToBasket(basketRequestDto);
         
-        var seat = await _seatService.GetByIdAsync(basketRequestDto.SeatId);
-        if (seat != null)
+        var seats = new List<Seat>();
+
+        foreach (var seatId in basketRequestDto.SeatIds)
         {
-            seat.SeatStatus = SeatStatus.IN_BASKET;
+            var seat = await _seatService.GetByIdAsync(seatId);
+            if (seat == null)
+            {
+                continue;
+            }
             seat.BasketId = newBasket.Id;
+            seat.SeatStatus = SeatStatus.IN_BASKET;
+            seats.Add(seat);
         }
+        
+        newBasket.Seats = seats;
 
         await _basketRepository.AddBasketAsync(newBasket);
         
-        await _seatService.UpdateAsync(seat!);
+        await _seatService.UpdateRangeAsync(seats);
         
         return BasketMapper.MapToBasketResponseDto(newBasket);
     }

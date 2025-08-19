@@ -13,4 +13,5 @@ public interface ISeatRepository
     Task AddRangeAsync(IEnumerable<Seat> seats);
     
     Task UpdateAsync(Seat seat);
+    Task UpdateRangeAsync(IEnumerable<Seat> seats);
 }

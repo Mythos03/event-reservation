@@ -39,4 +39,10 @@ public class SeatRepository : ISeatRepository
         _context.Seats.Update(seat);
         await _context.SaveChangesAsync();
     }
+
+    public async Task UpdateRangeAsync(IEnumerable<Seat> seats)
+    {
+         _context.Seats.UpdateRange(seats);
+        await _context.SaveChangesAsync();
+    }
 }

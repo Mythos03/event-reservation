@@ -14,4 +14,6 @@ public interface ISeatService
     Task CreateSeatRangeAsync(IEnumerable<Seat> seats);
     
     Task UpdateAsync(Seat seat);
+    
+    Task UpdateRangeAsync(IEnumerable<Seat> seats);
 }

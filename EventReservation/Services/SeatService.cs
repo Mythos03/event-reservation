@@ -40,4 +40,9 @@ public class SeatService : ISeatService
     {
         await _seatRepository.UpdateAsync(seat);
     }
+
+    public async Task UpdateRangeAsync(IEnumerable<Seat> seats)
+    {
+        await _seatRepository.UpdateRangeAsync(seats);
+    }
 }

@@ -2,5 +2,5 @@
 
 public class BasketRequestDto
 {
-    public Guid SeatId { get; set; }
+    public List<Guid> SeatIds { get; set; }
 }
