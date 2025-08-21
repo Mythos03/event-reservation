@@ -3,6 +3,9 @@ using EventReservation_BE.DTOs;
 using EventReservation_BE.Enums;
 using EventReservation_BE.Mappers;
 using EventReservation_BE.Models;
+using TickerQ.Utilities;
+using TickerQ.Utilities.Interfaces.Managers;
+using TickerQ.Utilities.Models.Ticker;
 
 namespace EventReservation_BE.Services;
 
@@ -11,23 +14,25 @@ public class BasketService : IBasketService
     private readonly IBasketRepository _basketRepository;
     private readonly ISeatService _seatService;
     private readonly IReservationService _reservationService;
+    private readonly ITimeTickerManager<TimeTicker> _timeTickerManager;
     
-    public BasketService(IBasketRepository basketRepository, ISeatService seatService, IReservationService reservationService)
+    public BasketService(IBasketRepository basketRepository, ISeatService seatService, IReservationService reservationService, ITimeTickerManager<TimeTicker> timeTickerManager)
     {
         _basketRepository = basketRepository;
         _seatService = seatService;
         _reservationService = reservationService;
+        _timeTickerManager = timeTickerManager;
     }
     
     public async Task<BasketResponseDto?> GetBasketAsync(Guid id)
     {
         var resBasket = await _basketRepository.GetBasketAsync(id);
-        return resBasket == null ? null : BasketMapper.MapToBasketResponseDto(resBasket);
+        return resBasket == null ? null : BasketMapper.MapBasketToBasketResponseDto(resBasket);
     }
 
     public async Task<BasketResponseDto> CreateBasketAsync(BasketRequestDto basketRequestDto)
     {
-        var newBasket = BasketMapper.MapToBasket(basketRequestDto);
+        var newBasket = BasketMapper.MapBasketRequestDtoToBasket(basketRequestDto);
         
         var seats = new List<Seat>();
 
@@ -49,7 +54,16 @@ public class BasketService : IBasketService
         
         await _seatService.UpdateRangeAsync(seats);
         
-        return BasketMapper.MapToBasketResponseDto(newBasket);
+        await _timeTickerManager.AddAsync(new TimeTicker
+        {
+            Function = "FreeSeatsInBasket",
+            ExecutionTime = DateTime.UtcNow.AddMinutes(10),
+            Request = TickerHelper.CreateTickerRequest<Guid>(newBasket.Id),
+            Retries = 0,
+            RetryIntervals = []
+        });
+        
+        return BasketMapper.MapBasketToBasketResponseDto(newBasket);
     }
 
     public async Task AddSeatsToBasketAsync(AddSeatsToBasketDto addSeatsToBasketDto)

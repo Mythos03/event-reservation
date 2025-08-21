@@ -1,8 +1,10 @@
 using EventReservation_BE.Data;
 using EventReservation_BE.Data.Repositories;
 using EventReservation_BE.Services;
+using EventReservation_BE.Tickers;
 using Microsoft.EntityFrameworkCore;
 using TickerQ.DependencyInjection;
+using TickerQ.EntityFrameworkCore.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,7 +26,15 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.AddTickerQ();
+builder.Services.AddTickerQ(options =>
+{
+    options.AddOperationalStore<ApplicationDbContext>(efOpt =>
+    {
+        efOpt.UseModelCustomizerForMigrations();
+        efOpt.CancelMissedTickersOnApplicationRestart();
+    });
+});
+builder.Services.AddScoped<FreeSeatsInBasketTicker>();
 
 var app = builder.Build();
 
@@ -36,6 +46,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseTickerQ();
 
 app.MapControllers();
 

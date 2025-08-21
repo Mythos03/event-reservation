@@ -5,7 +5,7 @@ namespace EventReservation_BE.Mappers;
 
 public class BasketMapper
 {
-    public static Basket MapToBasket(BasketRequestDto dto)
+    public static Basket MapBasketRequestDtoToBasket(BasketRequestDto dto)
     {
         return new Basket
         {
@@ -14,9 +14,9 @@ public class BasketMapper
         };
     }
 
-    public static BasketResponseDto MapToBasketResponseDto(Basket basket)
+    public static BasketResponseDto MapBasketToBasketResponseDto(Basket basket)
     {
-        return new BasketResponseDto()
+        return new BasketResponseDto
         {
             Id = basket.Id,
             BasketCreationDate = basket.BasketCreationDate,
