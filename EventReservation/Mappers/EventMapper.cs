@@ -11,7 +11,8 @@ public class EventMapper
         {
             Name = dto.Name,
             Description = dto.Description,
-            EventDate = DateTime.UtcNow,
+            EventDate = dto.EventDate,
+            EventCreationDate = DateTime.UtcNow,
         };
     }
     
@@ -22,7 +23,7 @@ public class EventMapper
             Id = @event.Id,
             Name = @event.Name,
             Description = @event.Description,
-            EventDate = @event.EventDate,
+            EventDate = @event.EventCreationDate,
             Seats = @event.Seats.Select(SeatMapper.MapToSeatResponseDto)
         };
     }
