@@ -1,4 +1,5 @@
-﻿using EventReservation_BE.Models;
+﻿using EventReservation_BE.Enums;
+using EventReservation_BE.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace EventReservation_BE.Data.Repositories;
@@ -25,6 +26,25 @@ public class ReservationRepository : IReservationRepository
     public async Task AddAsync(Reservation reservation)
     {
         await _context.Reservations.AddAsync(reservation);
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task<IEnumerable<Reservation>> GetUnpaidReservationsCloseToEventStart(TimeSpan beforeStart)
+    {
+        var reservations = await _context.Reservations
+            .Include(r => r.Seat)
+            .Where(r => r.Order.Payment != null &&
+                        r.Order.Payment.PaymentStatus == PaymentStatus.Error && 
+                        r.Seat.Event.EventDate <= DateTime.UtcNow.Add(beforeStart) &&
+                        r.Seat.Event.EventDate >= DateTime.UtcNow)
+            .ToListAsync();
+
+        return reservations;
+    }
+
+    public async Task DeleteRangeAsync(IEnumerable<Reservation> reservations)
+    {
+        _context.Reservations.RemoveRange(reservations);
         await _context.SaveChangesAsync();
     }
 }

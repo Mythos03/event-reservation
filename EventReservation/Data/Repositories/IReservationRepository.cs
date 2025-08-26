@@ -9,4 +9,8 @@ public interface IReservationRepository
     Task<Reservation?> GetByIdAsync(Guid id);
     
     Task AddAsync(Reservation reservation);
+    
+    Task <IEnumerable<Reservation>> GetUnpaidReservationsCloseToEventStart(TimeSpan beforeStart);
+    
+    Task DeleteRangeAsync(IEnumerable<Reservation> reservations);
 }
