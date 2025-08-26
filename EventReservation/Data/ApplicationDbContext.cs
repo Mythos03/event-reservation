@@ -15,4 +15,8 @@ public class ApplicationDbContext : DbContext
     public DbSet<Reservation> Reservations { get; set; }
     
     public DbSet<Basket> Baskets { get; set; }
+    
+    public DbSet<Payment> Payments { get; set; }
+    
+    public DbSet<Order> Orders { get; set; }
 }

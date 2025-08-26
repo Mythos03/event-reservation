@@ -35,20 +35,4 @@ public class BasketController : ControllerBase
         await _basketService.AddSeatsToBasketAsync(addSeatsToBasketDto);
         return NoContent();
     }
-    
-    [HttpPost("{basketId:guid}/reserve")]
-    public async Task<ActionResult<List<ReservationResponseDto>>> ReserveSeatsInBasket(Guid basketId)
-    {
-        try
-        {
-            var reservations = await _basketService.ReserveSeatsInBasket(basketId);
-            return Ok(reservations);
-        }
-        catch (ArgumentException ex)
-        {
-            return NotFound(ex.Message);
-        }
-    }
-    
-    //TODO: FIX foreing key constraint
 }

@@ -11,4 +11,7 @@ public class Reservation
     
     public Guid SeatId { get; set; }
     public Seat Seat { get; set; }
+    
+    public Guid OrderId { get; set; }
+    public Order Order { get; set; }
 }
