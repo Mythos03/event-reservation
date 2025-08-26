@@ -1,0 +1,25 @@
+﻿using EventReservation_BE.DTOs;
+using EventReservation_BE.Models;
+using EventReservation_BE.Services;
+using Microsoft.AspNetCore.Mvc;
+
+namespace EventReservation_BE.Controllers;
+
+[Microsoft.AspNetCore.Components.Route("api/[controller]")]
+[ApiController]
+public class PaymentController(IPaymentService paymentService) : ControllerBase
+{
+    [HttpPut("{paymentId:guid}")]
+    public async Task<ActionResult<Payment>> UpdatePayment(PaymentRequestDto paymentRequestDto, Guid paymentId)
+    {
+        await paymentService.UpdatePaymentAsync(paymentRequestDto, paymentId);
+        return CreatedAtAction(nameof(GetPayment), new {paymentId = paymentId}, paymentRequestDto);
+    }
+
+    [HttpGet("{paymentId:guid}")]
+    public async Task<ActionResult<Payment>> GetPayment(Guid paymentId)
+    {
+        var payment = await paymentService.GetByIdAsync(paymentId);
+        return Ok(payment);
+    }
+}

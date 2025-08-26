@@ -26,7 +26,7 @@ public class SeatController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<Seat>> PostSeat(SeatRequestDto seatRequestDto)
     {
-        Seat createdSeat = await _seatService.CreateSeatAsync(seatRequestDto);
+        var createdSeat = await _seatService.CreateSeatAsync(seatRequestDto);
         return CreatedAtAction(nameof(GetSeatsByEventId), new {eventId = seatRequestDto.EventId}, createdSeat);
     }
 }

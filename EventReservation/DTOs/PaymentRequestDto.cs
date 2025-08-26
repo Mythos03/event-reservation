@@ -1,6 +1,8 @@
-﻿namespace EventReservation_BE.DTOs;
+﻿using EventReservation_BE.Enums;
+
+namespace EventReservation_BE.DTOs;
 
 public class PaymentRequestDto
 {
-    public Guid ReservationId { get; set; }
+    public PaymentStatus PaymentStatus { get; set; }
 }

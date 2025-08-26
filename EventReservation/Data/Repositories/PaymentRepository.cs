@@ -12,13 +12,20 @@ public class PaymentRepository : IPaymentRepository
         _context = context;
     }
     
-    public Task<IEnumerable<Payment>> GetAllByReservationIdAsync()
-    {
-        throw new NotImplementedException();
-    }
 
-    public async Task AddAsync(Payment payment)
+    public async Task AddAsync(Payment? payment)
     {
         await _context.Payments.AddAsync(payment);
+    }
+
+    public async Task UpdateAsync(Payment? payment)
+    {
+        _context.Payments.Update(payment);
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task<Payment?> GetByIdAsync(Guid id)
+    {
+        return await _context.Payments.FindAsync(id);
     }
 }

@@ -4,7 +4,9 @@ namespace EventReservation_BE.Data.Repositories;
 
 public interface IPaymentRepository
 {
-    Task<IEnumerable<Payment>> GetAllByReservationIdAsync();
+    Task AddAsync(Payment? payment);
     
-    Task AddAsync(Payment payment);
+    Task UpdateAsync(Payment? payment);
+    
+    Task<Payment?> GetByIdAsync(Guid id);
 }

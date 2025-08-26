@@ -1,4 +1,5 @@
 ﻿using EventReservation_BE.Data.Repositories;
+using EventReservation_BE.DTOs;
 using EventReservation_BE.Enums;
 using EventReservation_BE.Models;
 
@@ -13,7 +14,7 @@ public class PaymentService : IPaymentService
         _paymentRepository = paymentRepository;
     }
 
-    public async Task<Payment> CreatePaymentAsync()
+    public async Task<Payment?> CreatePaymentAsync()
     {
         var payment = new Payment
         {
@@ -22,6 +23,24 @@ public class PaymentService : IPaymentService
         };
             
         await _paymentRepository.AddAsync(payment);
+        return payment;
+    }
+
+    public async Task UpdatePaymentAsync(PaymentRequestDto requestDto, Guid paymentId)
+    {
+        var payment = _paymentRepository.GetByIdAsync(paymentId);
+
+        if (payment.Result != null)
+        {
+            payment.Result.PaymentStatus = requestDto.PaymentStatus;
+
+            await _paymentRepository.UpdateAsync(payment.Result);
+        }
+    }
+
+    public Task<Payment?> GetByIdAsync(Guid id)
+    {
+        var payment = _paymentRepository.GetByIdAsync(id);
         return payment;
     }
 }
