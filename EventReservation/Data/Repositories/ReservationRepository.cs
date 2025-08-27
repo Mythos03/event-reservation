@@ -29,7 +29,7 @@ public class ReservationRepository : IReservationRepository
         await _context.SaveChangesAsync();
     }
 
-    public async Task<IEnumerable<Reservation>> GetUnpaidReservationsCloseToEventStart(TimeSpan beforeStart)
+    public async Task<List<Reservation>> GetUnpaidReservationsCloseToEventStart(TimeSpan beforeStart)
     {
         var reservations = await _context.Reservations
             .Include(r => r.Seat)

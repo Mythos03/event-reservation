@@ -1,5 +1,6 @@
 ﻿using EventReservation_BE.Data.Repositories;
 using EventReservation_BE.Enums;
+using EventReservation_BE.Models;
 using TickerQ.Utilities.Base;
 using TickerQ.Utilities.Models;
 
@@ -16,16 +17,13 @@ public class FreeSeatsIfPaymentNotValid
         _reservationRepository = reservationRepository;
         _seatRepository = seatRepository;
     }
-
-    // Auto-seeded as a CronTicker at host start in EF mode.
-    // Runs every minute.
+    
     [TickerFunction("FreeSeatsIfPaymentNotValid", "* * * * *")]
-    public async Task RunAsync(TickerFunctionContext<string> ctx, CancellationToken ct)
+    public async Task RunAsync(TickerFunctionContext<string> ctx)
     {
         var twoHours = TimeSpan.FromMinutes(2);
-
-        // Find reservations whose event starts within 2h and are not paid
-        var reservations = await _reservationRepository.GetUnpaidReservationsCloseToEventStart(twoHours);
+        
+        List<Reservation> reservations = await _reservationRepository.GetUnpaidReservationsCloseToEventStart(twoHours);
 
         if (!reservations.Any()) return;
 
