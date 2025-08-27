@@ -37,12 +37,28 @@ public class SeatRepository : ISeatRepository
     public async Task UpdateAsync(Seat seat)
     {
         _context.Seats.Update(seat);
-        await _context.SaveChangesAsync();
+        try
+        {
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            throw new InvalidOperationException("Seat was already taken");
+        }
     }
 
     public async Task UpdateRangeAsync(IEnumerable<Seat> seats)
     {
-         _context.Seats.UpdateRange(seats);
-        await _context.SaveChangesAsync();
+        _context.Seats.UpdateRange(seats);
+        try
+        {
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            throw new InvalidOperationException("Seat was already taken");
+        }
+
+
     }
 }

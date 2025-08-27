@@ -18,4 +18,7 @@ public class Seat
     public Guid? BasketId { get; set; }
     
     public Basket? Basket { get; set; }
+    
+    [Timestamp]
+    public byte[] RowVersion { get; set; } = Array.Empty<byte>();
 }

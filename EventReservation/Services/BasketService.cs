@@ -91,7 +91,7 @@ public class BasketService : IBasketService
         await _basketRepository.UpdateBasketAsync(basket);
     }
 
-    public async Task<List<ReservationResponseDto>> ReserveSeatsInBasket(Guid basketId)
+    /*public async Task<List<ReservationResponseDto>> ReserveSeatsInBasket(Guid basketId)
     {
         var basket = await _basketRepository.GetBasketAsync(basketId);
 
@@ -122,5 +122,5 @@ public class BasketService : IBasketService
         await _basketRepository.DeleteBasketAsync(basket);
 
         return createdReservations;
-    }
+    }*/
 }

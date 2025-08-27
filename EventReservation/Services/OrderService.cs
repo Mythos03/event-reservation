@@ -50,23 +50,34 @@ public class OrderService : IOrderService
                 
                 foreach (var seat in basket.Seats)
                 {
+                    if (seat.SeatStatus != SeatStatus.FREE)
+                    {
+                        throw new InvalidOperationException($"Seat {seat.SeatNumber} is not free. Status: {seat.SeatStatus}");   
+                    }
+                    
+                    seat.SeatStatus = SeatStatus.RESERVED;
+                    seat.BasketId = null;
+                    
                     var reservation = new Reservation
                     {
                         ReservationDate = DateTime.UtcNow,
                         SeatId = seat.Id,
                         Order = order
                     };
-                    
-                    seat.SeatStatus = SeatStatus.RESERVED;
-                    seat.BasketId = null;
                 }
+
+                try
+                {
+                    await _seatRepository.UpdateRangeAsync(basket.Seats);
                 
-                await _seatRepository.UpdateRangeAsync(basket.Seats);
+                    await _basketRepository.DeleteBasketAsync(basket);
                 
-                await _basketRepository.DeleteBasketAsync(basket);
-                
-                await _context.SaveChangesAsync();
-                
+                    await _context.SaveChangesAsync();
+                }
+                catch (Exception )
+                {
+                    throw new InvalidOperationException("One or more seats in the basket were already reserved by another client.");
+                }
                 await transaction.CommitAsync();
 
                 return order.Id;
