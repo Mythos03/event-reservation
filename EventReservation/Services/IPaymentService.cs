@@ -5,7 +5,7 @@ namespace EventReservation_BE.Services;
 
 public interface IPaymentService
 {
-    Task<Payment?> CreatePaymentAsync();
+    Task<Payment> CreatePaymentAsync();
     
     Task UpdatePaymentAsync(PaymentRequestDto requestDto, Guid paymentId);
     

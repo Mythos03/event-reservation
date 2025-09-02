@@ -14,7 +14,7 @@ public class PaymentService : IPaymentService
         _paymentRepository = paymentRepository;
     }
 
-    public async Task<Payment?> CreatePaymentAsync()
+    public async Task<Payment> CreatePaymentAsync()
     {
         var payment = new Payment
         {
