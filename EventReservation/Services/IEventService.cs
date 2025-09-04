@@ -10,4 +10,6 @@ public interface IEventService
     Task<Event?> GetEventByIdAsync(Guid id);
     
     Task<EventResponseDto> CreateEventAsync(EventRequestDto @event);
+    
+    Task DeleteEventAsync(Guid id);
 }

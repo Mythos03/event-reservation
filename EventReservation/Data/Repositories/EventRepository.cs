@@ -27,4 +27,10 @@ public class EventRepository : IEventRepository
         await _context.Events.AddAsync(@event);
         await _context.SaveChangesAsync();
     }
+
+    public async Task DeleteAsync(Event @event)
+    {
+        _context.Events.Remove(@event);
+        await _context.SaveChangesAsync();
+    }
 }

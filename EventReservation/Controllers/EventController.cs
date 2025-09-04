@@ -42,4 +42,12 @@ public class EventController : ControllerBase
         var createdEvent = await _eventService.CreateEventAsync(@event);
         return CreatedAtAction(nameof(GetEvent), new {id = createdEvent.Id}, createdEvent);
     }
+
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> DeleteEvent(Guid id)
+    {
+        await _eventService.DeleteEventAsync(id);
+        return NoContent();
+    }
+
 }

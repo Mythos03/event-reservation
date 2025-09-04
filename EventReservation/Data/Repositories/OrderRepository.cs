@@ -1,4 +1,5 @@
 ﻿using EventReservation_BE.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace EventReservation_BE.Data.Repositories;
 
@@ -14,6 +15,25 @@ public class OrderRepository : IOrderRepository
     public async Task AddAsync(Order order)
     {
         await _context.Orders.AddAsync(order);
+    }
 
+    public async Task<Order?> GetByIdAsync(Guid id)
+    {
+        return await _context.Orders
+            .Include(o => o.Reservations)
+            .Include(o => o.Payment)
+            .FirstOrDefaultAsync(o => o.Id == id);
+    }
+
+    public async Task<bool> DeleteAsync(Guid id)
+    {
+        var order = await _context.Orders.FindAsync(id);
+        if (order == null)
+        {
+            return false;
+        }
+
+        _context.Orders.Remove(order);
+        return true;
     }
 }

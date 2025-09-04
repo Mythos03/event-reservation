@@ -14,4 +14,6 @@ public interface ISeatRepository
     
     Task UpdateAsync(Seat seat);
     Task UpdateRangeAsync(IEnumerable<Seat> seats);
+    Task DeleteAsync(Seat seat);
+    Task<List<Seat>> GetSeatsByIdsAsync(List<Guid> seatIds);
 }

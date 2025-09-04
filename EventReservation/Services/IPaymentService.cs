@@ -10,4 +10,6 @@ public interface IPaymentService
     Task UpdatePaymentAsync(PaymentRequestDto requestDto, Guid paymentId);
     
     Task<Payment?> GetByIdAsync(Guid id);
+    
+    Task DeletePaymentAsync(Guid id);
 }

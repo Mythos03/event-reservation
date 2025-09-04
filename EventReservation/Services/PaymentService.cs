@@ -43,4 +43,15 @@ public class PaymentService : IPaymentService
         var payment = _paymentRepository.GetByIdAsync(id);
         return payment;
     }
+
+    public async Task DeletePaymentAsync(Guid id)
+    {
+        var paymentToDelete = await _paymentRepository.GetByIdAsync(id);
+        if (paymentToDelete == null)
+        {
+            return;
+        }
+        await _paymentRepository.DeleteAsync(paymentToDelete);
+        
+    }
 }

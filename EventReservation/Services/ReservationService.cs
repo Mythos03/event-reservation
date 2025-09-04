@@ -40,4 +40,10 @@ public class ReservationService : IReservationService
         await _reservationRepository.AddAsync(newReservation);
         return ReservationMapper.MapToReservationResponseDto(newReservation);
     }
+
+    public async Task DeleteReservationAsync(Guid id)
+    {
+        var reservationToDelete = await _reservationRepository.GetByIdAsync(id);
+        if (reservationToDelete != null) reservationToDelete.Seat.SeatStatus = SeatStatus.FREE;
+    }
 }

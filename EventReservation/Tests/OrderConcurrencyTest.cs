@@ -147,5 +147,6 @@ namespace EventReservation_BE.Tests
         }
         public Task UpdatePaymentAsync(PaymentRequestDto requestDto, Guid paymentId) => Task.CompletedTask;
         public Task<Payment?> GetByIdAsync(Guid id) => Task.FromResult<Payment?>(null);
+        public Task DeletePaymentAsync(Guid id) => Task.CompletedTask;
     }
 }

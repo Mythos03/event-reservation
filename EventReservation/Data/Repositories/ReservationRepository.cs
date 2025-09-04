@@ -47,4 +47,10 @@ public class ReservationRepository : IReservationRepository
         _context.Reservations.RemoveRange(reservations);
         await _context.SaveChangesAsync();
     }
+
+    public Task DeleteAsync(Reservation reservation)
+    {
+        _context.Reservations.Remove(reservation);
+        return _context.SaveChangesAsync();
+    }
 }

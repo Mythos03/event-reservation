@@ -9,4 +9,6 @@ public interface IEventRepository
     Task<Event?> GetByIdAsync(Guid id);
     
     Task AddAsync(Event @event);
+    
+    Task DeleteAsync(Event @event);
 }

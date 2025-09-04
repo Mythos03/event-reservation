@@ -45,4 +45,11 @@ public class SeatService : ISeatService
     {
         await _seatRepository.UpdateRangeAsync(seats);
     }
+
+    public async Task DeleteSeatAsync(Guid id)
+    {
+        var seatToDelete = await _seatRepository.GetByIdAsync(id);
+
+        if (seatToDelete != null) await _seatRepository.DeleteAsync(seatToDelete);
+    }
 }

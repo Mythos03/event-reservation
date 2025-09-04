@@ -28,4 +28,10 @@ public class PaymentRepository : IPaymentRepository
     {
         return await _context.Payments.FindAsync(id);
     }
+
+    public async Task DeleteAsync(Payment payment)
+    {
+        _context.Payments.Remove(payment);
+        await _context.SaveChangesAsync();
+    }
 }

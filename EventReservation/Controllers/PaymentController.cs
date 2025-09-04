@@ -22,4 +22,11 @@ public class PaymentController(IPaymentService paymentService) : ControllerBase
         var payment = await paymentService.GetByIdAsync(paymentId);
         return Ok(payment);
     }
+    
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> DeletePayment(Guid id)
+    {
+        await paymentService.DeletePaymentAsync(id);
+        return NoContent();
+    }
 }

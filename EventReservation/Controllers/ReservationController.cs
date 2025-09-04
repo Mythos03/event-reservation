@@ -42,4 +42,11 @@ public class ReservationController : ControllerBase
         var createdReservation = await _reservationService.CreateReservationAsync(reservationRequestDto);
         return CreatedAtAction(nameof(GetReservationById), new {id = createdReservation.Id}, createdReservation);
     }
+
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> DeleteReservation(Guid id)
+    {
+        await _reservationService.DeleteReservationAsync(id);
+        return NoContent();
+    }
 }

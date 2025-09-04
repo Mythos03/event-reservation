@@ -88,4 +88,42 @@ public class OrderService : IOrderService
                 throw;
             }
         }
+
+        public async Task<bool> DeleteOrderAsync(Guid id)
+        {
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+
+            try
+            {
+                var order = await _orderRepository.GetByIdAsync(id);
+                if (order == null)
+                {
+                    return false;
+                }
+                
+                if (order.Reservations.Count != 0)
+                {
+                    var seatIds = order.Reservations.Select(r => r.SeatId).ToList();
+                    var seats = await _seatRepository.GetSeatsByIdsAsync(seatIds);
+
+                    foreach (var seat in seats)
+                    {
+                        seat.SeatStatus = SeatStatus.FREE;
+                    }
+
+                    await _seatRepository.UpdateRangeAsync(seats);
+                }
+
+                var result = await _orderRepository.DeleteAsync(id);
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+
+                return result;
+            }
+            catch (Exception)
+            {
+                await transaction.RollbackAsync();
+                throw;
+            }
+        }
     }

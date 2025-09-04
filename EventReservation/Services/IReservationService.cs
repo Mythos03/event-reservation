@@ -10,4 +10,5 @@ public interface IReservationService
     Task<Reservation?> GetByIdAsync(Guid id);
     
     Task<ReservationResponseDto> CreateReservationAsync(ReservationRequestDto reservationRequestDto);
+    Task DeleteReservationAsync(Guid id);
 }

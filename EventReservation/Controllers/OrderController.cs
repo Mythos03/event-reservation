@@ -31,4 +31,23 @@ public class OrderController : ControllerBase
             return StatusCode(500, "An internal error occurred while creating the order.");
         }
     }
+
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> DeleteOrder(Guid id)
+    {
+        try
+        {
+            var result = await _orderService.DeleteOrderAsync(id);
+            if (!result)
+            {
+                return NotFound($"Order with ID {id} not found.");
+            }
+
+            return NoContent();
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, "An internal error occurred while deleting the order.");
+        }
+    }
 }

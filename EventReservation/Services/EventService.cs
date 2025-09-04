@@ -50,4 +50,16 @@ public class EventService : IEventService
         await _eventRepository.AddAsync(newEvent);
         return EventMapper.MapToEventResponseDto(newEvent);
     }
+
+    public async Task DeleteEventAsync(Guid id)
+    {
+        var eventToDelete = await _eventRepository.GetByIdAsync(id);
+
+        if (eventToDelete == null)
+        {
+            return;
+        }
+
+        await _eventRepository.DeleteAsync(eventToDelete);
+    }
 }

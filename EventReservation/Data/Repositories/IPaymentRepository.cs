@@ -9,4 +9,6 @@ public interface IPaymentRepository
     Task UpdateAsync(Payment? payment);
     
     Task<Payment?> GetByIdAsync(Guid id);
+
+    Task DeleteAsync(Payment payment);
 }

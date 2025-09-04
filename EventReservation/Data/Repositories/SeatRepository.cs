@@ -61,4 +61,15 @@ public class SeatRepository : ISeatRepository
 
 
     }
+
+    public async Task DeleteAsync(Seat seat)
+    {
+        _context.Seats.Remove(seat);
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task<List<Seat>> GetSeatsByIdsAsync(List<Guid> seatIds)
+    {
+        return await _context.Seats.Where(s => seatIds.Contains(s.Id)).ToListAsync();
+    }
 }

@@ -16,4 +16,5 @@ public interface ISeatService
     Task UpdateAsync(Seat seat);
     
     Task UpdateRangeAsync(IEnumerable<Seat> seats);
+    Task DeleteSeatAsync(Guid id);
 }

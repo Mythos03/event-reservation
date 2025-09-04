@@ -29,4 +29,11 @@ public class SeatController : ControllerBase
         var createdSeat = await _seatService.CreateSeatAsync(seatRequestDto);
         return CreatedAtAction(nameof(GetSeatsByEventId), new {eventId = seatRequestDto.EventId}, createdSeat);
     }
+
+    [HttpDelete("{id_guid}")]
+    public async Task<IActionResult> DeleteSeat(Guid id)
+    {
+        await _seatService.DeleteSeatAsync(id);
+        return NoContent();
+    }
 }
