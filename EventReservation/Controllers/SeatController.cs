@@ -17,7 +17,7 @@ public class SeatController : ControllerBase
     }
     
     [HttpGet("{eventId}")]
-    public async Task<ActionResult<IEnumerable<Seat>>> GetSeatsByEventId(Guid eventId)
+    public async Task<ActionResult<IEnumerable<SeatResponseDto>>> GetSeatsByEventId(Guid eventId)
     {
         var seats = await _seatService.GetAllByEventIdAsync(eventId);
         return Ok(seats);

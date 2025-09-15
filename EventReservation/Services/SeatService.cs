@@ -14,12 +14,21 @@ public class SeatService : ISeatService
         _seatRepository = seatRepository;
     }
     
-    public async Task<IEnumerable<Seat>> GetAllByEventIdAsync(Guid eventId)
+    public async Task<IEnumerable<SeatResponseDto>> GetAllByEventIdAsync(Guid eventId)
     {
-        return await _seatRepository.GetAllByEventIdAsync(eventId);
+        var seats = await _seatRepository.GetAllByEventIdAsync(eventId);
+        
+        return seats.Select(SeatMapper.MapToSeatResponseDto);
     }
 
-    public async Task<Seat?> GetByIdAsync(Guid id)
+    public async Task<SeatResponseDto?> GetByIdAsync(Guid id)
+    {
+        var seat = await _seatRepository.GetByIdAsync(id);
+        
+        return seat == null ? null : SeatMapper.MapToSeatResponseDto(seat);
+    }
+    
+    public async Task<Seat?> GetSeatEntityByIdAsync(Guid id)
     {
         return await _seatRepository.GetByIdAsync(id);
     }

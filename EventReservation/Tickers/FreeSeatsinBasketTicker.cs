@@ -37,7 +37,7 @@ public class FreeSeatsInBasketTicker
         var entities = new List<Seat>(seatIdsToUpdate.Count);
         foreach (var seatId in seatIdsToUpdate)
         {
-            var seat = await _seatService.GetByIdAsync(seatId);
+            var seat = await _seatService.GetSeatEntityByIdAsync(seatId);
             if (seat == null) continue;
             seat.SeatStatus = SeatStatus.FREE;
             entities.Add(seat);

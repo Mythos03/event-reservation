@@ -32,7 +32,7 @@ public class ReservationService : IReservationService
     {
         var newReservation = ReservationMapper.MapToReservation(reservationRequestDto);
         
-        var seat = await _seatService.GetByIdAsync(reservationRequestDto.SeatId);
+        var seat = await _seatService.GetSeatEntityByIdAsync(reservationRequestDto.SeatId);
         seat!.SeatStatus = SeatStatus.RESERVED;
         seat.BasketId = null;
         await _seatService.UpdateAsync(seat);

@@ -20,7 +20,10 @@ public class OrderController : ControllerBase
         try
         {
             var orderId = await _orderService.CreateOrderFromBasketAsync(basketId);
-            return Ok(new { OrderId = orderId });
+            
+            Console.WriteLine($"---> Successfully created Order ID: {orderId}. Returning HTTP 201 Created.");
+            
+            return Created($"/api/Order/{orderId}", new { OrderId = orderId });
         }
         catch (ArgumentException ex)
         {

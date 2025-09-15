@@ -22,9 +22,12 @@ public class EventService : IEventService
         return await _eventRepository.GetAllAsync();
     }
 
-    public async Task<Event?> GetEventByIdAsync(Guid id)
+    public async Task<EventResponseDto?> GetEventByIdAsync(Guid id)
     {
-        return await _eventRepository.GetByIdAsync(id);
+        var eventWithSeats = await _eventRepository.GetByIdAsync(id);
+        
+        return eventWithSeats == null ? null : 
+            EventMapper.MapToEventResponseDto(eventWithSeats);
     }
 
     public async Task<EventResponseDto> CreateEventAsync(EventRequestDto eventRequestDto)

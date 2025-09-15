@@ -5,9 +5,11 @@ namespace EventReservation_BE.Services;
 
 public interface ISeatService
 {
-    Task<IEnumerable<Seat>> GetAllByEventIdAsync(Guid eventId);
+    Task<IEnumerable<SeatResponseDto>> GetAllByEventIdAsync(Guid eventId);
     
-    Task<Seat?> GetByIdAsync(Guid id);
+    Task<SeatResponseDto?> GetByIdAsync(Guid id);
+
+    public Task<Seat?> GetSeatEntityByIdAsync(Guid id);
     
     Task<Seat> CreateSeatAsync(SeatRequestDto seatRequestDto);
     

@@ -7,7 +7,7 @@ public interface IEventService
 {
     Task<IEnumerable<Event>> GetEventsAsync();
     
-    Task<Event?> GetEventByIdAsync(Guid id);
+    Task<EventResponseDto?> GetEventByIdAsync(Guid id);
     
     Task<EventResponseDto> CreateEventAsync(EventRequestDto @event);
     

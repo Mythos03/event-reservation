@@ -19,7 +19,7 @@ public class EventRepository : IEventRepository
 
     public async Task<Event?> GetByIdAsync(Guid id)
     {
-        return await _context.Events.FindAsync(id);
+        return await _context.Events.Include(e => e.Seats).FirstOrDefaultAsync(e => e.Id == id);
     }
 
     public async Task AddAsync(Event @event)

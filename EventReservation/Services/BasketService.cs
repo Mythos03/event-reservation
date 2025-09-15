@@ -38,7 +38,7 @@ public class BasketService : IBasketService
 
         foreach (var seatId in basketRequestDto.SeatIds)
         {
-            var seat = await _seatService.GetByIdAsync(seatId);
+            var seat = await _seatService.GetSeatEntityByIdAsync(seatId);
             if (seat == null)
             {
                 continue;
@@ -77,7 +77,7 @@ public class BasketService : IBasketService
 
         foreach (var seatId in addSeatsToBasketDto.SeatIds)
         {
-            var seat = await _seatService.GetByIdAsync(seatId);
+            var seat = await _seatService.GetSeatEntityByIdAsync(seatId);
             if (seat == null)
             {
                 continue;

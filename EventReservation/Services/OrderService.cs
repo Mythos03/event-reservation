@@ -2,6 +2,7 @@
 using EventReservation_BE.Data.Repositories;
 using EventReservation_BE.Enums;
 using EventReservation_BE.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace EventReservation_BE.Services;
 
@@ -28,66 +29,68 @@ public class OrderService : IOrderService
         }
 
         public async Task<Guid> CreateOrderFromBasketAsync(Guid basketId)
+    {
+        var basket = await _basketRepository.GetBasketAsync(basketId);
+        if (basket == null || basket.Seats.Count == 0)
         {
-            var basket = await _basketRepository.GetBasketAsync(basketId);
-            if (basket == null || basket.Seats.Count == 0)
-            {
-                throw new ArgumentException("Basket not found or is empty.", nameof(basketId));
-            }
+            throw new ArgumentException("Basket not found or is empty.", nameof(basketId));
+        }
+        
+        await using var transaction = await _context.Database.BeginTransactionAsync();
+
+        try
+        {
+            var payment = await _paymentService.CreatePaymentAsync();
             
-            await using var transaction = await _context.Database.BeginTransactionAsync();
+            var order = new Order
+            {
+                OrderDate = DateTime.UtcNow,
+                Payment = payment,
+                Reservations = new List<Reservation>()
+            };
+            await _orderRepository.AddAsync(order);
+            
+            foreach (var seat in basket.Seats)
+            {
+                if (seat.SeatStatus != SeatStatus.IN_BASKET)
+                {
+                    throw new InvalidOperationException($"Seat {seat.SeatNumber} cannot be ordered because its status is '{seat.SeatStatus}', not 'IN_BASKET'.");   
+                }
+                
+                seat.SeatStatus = SeatStatus.RESERVED;
+                seat.BasketId = null;
+                
+                var reservation = new Reservation
+                {
+                    ReservationDate = DateTime.UtcNow,
+                    SeatId = seat.Id,
+                    OrderId = order.Id 
+                };
+                
+                order.Reservations.Add(reservation);
+            }
 
             try
             {
-                var payment = await _paymentService.CreatePaymentAsync();
+                await _basketRepository.DeleteBasketAsync(basket);
                 
-                var order = new Order
-                {
-                    OrderDate = DateTime.UtcNow,
-                    Payment = payment,
-                };
-                await _orderRepository.AddAsync(order);
-                
-                foreach (var seat in basket.Seats)
-                {
-                    if (seat.SeatStatus != SeatStatus.FREE)
-                    {
-                        throw new InvalidOperationException($"Seat {seat.SeatNumber} is not free. Status: {seat.SeatStatus}");   
-                    }
-                    
-                    seat.SeatStatus = SeatStatus.RESERVED;
-                    seat.BasketId = null;
-                    
-                    var reservation = new Reservation
-                    {
-                        ReservationDate = DateTime.UtcNow,
-                        SeatId = seat.Id,
-                        Order = order
-                    };
-                }
-
-                try
-                {
-                    await _seatRepository.UpdateRangeAsync(basket.Seats);
-                
-                    await _basketRepository.DeleteBasketAsync(basket);
-                
-                    await _context.SaveChangesAsync();
-                }
-                catch (Exception )
-                {
-                    throw new InvalidOperationException("One or more seats in the basket were already reserved by another client.");
-                }
-                await transaction.CommitAsync();
-
-                return order.Id;
+                await _context.SaveChangesAsync();
             }
-            catch (Exception)
+            catch (DbUpdateConcurrencyException) 
             {
-                await transaction.RollbackAsync();
-                throw;
+                throw new InvalidOperationException("One or more seats in the basket were already reserved by another client.");
             }
+            
+            await transaction.CommitAsync();
+
+            return order.Id;
         }
+        catch (Exception)
+        {
+            await transaction.RollbackAsync();
+            throw;
+        }
+    }
 
         public async Task<bool> DeleteOrderAsync(Guid id)
         {

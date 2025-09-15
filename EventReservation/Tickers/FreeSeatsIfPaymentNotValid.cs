@@ -21,7 +21,7 @@ public class FreeSeatsIfPaymentNotValid
     [TickerFunction("FreeSeatsIfPaymentNotValid", "* * * * *")]
     public async Task RunAsync(TickerFunctionContext<string> ctx)
     {
-        var twoHours = TimeSpan.FromMinutes(2);
+        var twoHours = TimeSpan.FromHours(2);
         
         List<Reservation> reservations = await _reservationRepository.GetUnpaidReservationsCloseToEventStart(twoHours);
 
