@@ -1,0 +1,17 @@
+name: event-reservation
+
+services:
+  postgres:
+    image: postgres:latest
+    container_name: event-reservation-postgres
+    environment:
+      POSTGRES_USER: event-reservation
+      POSTGRES_PASSWORD: event-reservation
+      POSTGRES_DB: event-reservation-db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
