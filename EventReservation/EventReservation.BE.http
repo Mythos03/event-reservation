@@ -1,0 +1,6 @@
+@EventReservation.Be_HostAddress = http://localhost:5130
+
+GET {{EventReservation.Be_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

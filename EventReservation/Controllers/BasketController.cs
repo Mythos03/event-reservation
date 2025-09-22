@@ -1,8 +1,8 @@
-﻿using EventReservation_BE.DTOs;
-using EventReservation_BE.Services;
+﻿using EventReservation.Core.DTOs;
+using EventReservation.Core.Services;
 using Microsoft.AspNetCore.Mvc;
 
-namespace EventReservation_BE.Controllers;
+namespace EventReservation.Be.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]

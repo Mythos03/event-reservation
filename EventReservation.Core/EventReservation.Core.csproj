@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <RootNamespace>EventReservation.Core</RootNamespace>
+        <AssemblyName>EventReservation.Core</AssemblyName>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.9">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.4" />
+
+        <PackageReference Include="TickerQ" Version="2.5.3">
+            <ExcludeAssets>build; analyzers</ExcludeAssets>
+        </PackageReference>
+        <PackageReference Include="TickerQ.EntityFrameworkCore" Version="2.5.3">
+            <ExcludeAssets>build; analyzers</ExcludeAssets>
+        </PackageReference>
+        <PackageReference Include="TickerQ.Utilities" Version="2.5.3" />
+    </ItemGroup>
+
+</Project>
