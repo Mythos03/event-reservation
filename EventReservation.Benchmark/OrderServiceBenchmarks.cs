@@ -14,74 +14,63 @@ namespace EventReservation.Benchmark;
 [MinColumn, MaxColumn, MeanColumn, MedianColumn]
 public class OrderServiceBenchmarks
 {
-    private ServiceProvider _serviceProvider;
-    private Guid _mainEventId;
-    private List<Guid> _seatIds;
-
-    // These are set in IterationSetup for each run
-    private IOrderService _orderService;
+    // --- Corrected Field Initializations ---
+    private ServiceProvider _serviceProvider = null!;
+    private Guid _mainEventId; // Guid is a value type and cannot be null
+    private List<Guid> _seatIds = null!;
+    private IOrderService _orderService = null!;
     private Guid _basketId;
 
-    // The number of seats to include in each test order
-    [Params(1, 5, 10)] public int SeatsPerBasket;
+    [Params(1, 5, 10)]
+    public int SeatsPerBasket;
 
     [GlobalSetup]
     public void GlobalSetup()
     {
-        // 1. Set up configuration to read from appsettings.json
-        var config = new ConfigurationBuilder().AddJsonFile("appsettings.json").Build();
+        var config = new ConfigurationBuilder()
+            .AddJsonFile("appsettings.json")
+            .Build();
 
-        // 2. Use the shared AddInfrastructure method for consistent DI setup
         var services = new ServiceCollection();
         services.AddInfrastructure(config);
-
-        // Add any fakes or mocks needed for the benchmark
-        services.AddScoped<IPaymentService, FakePaymentService>();
+        services.AddScoped<IPaymentService, FakePaymentService>(); 
 
         _serviceProvider = services.BuildServiceProvider();
 
-        // 3. Seed the database with initial data
         using var scope = _serviceProvider.CreateScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
-        // Ensure a clean slate for the benchmark run
         dbContext.Database.EnsureDeleted();
         dbContext.Database.EnsureCreated();
 
-        // Create one Event for all tests to use
         var testEvent = new Event { Name = "Benchmark Concert", EventDate = DateTime.UtcNow.AddDays(30) };
         dbContext.Events.Add(testEvent);
         _mainEventId = testEvent.Id;
 
-        // Create a pool of 500 seats for the event
         var seats = new List<Seat>();
         for (int i = 1; i <= 500; i++)
         {
             seats.Add(new Seat { EventId = _mainEventId, SeatNumber = i, SeatStatus = SeatStatus.FREE });
         }
-
         dbContext.Seats.AddRange(seats);
         dbContext.SaveChanges();
 
-        // Store the IDs for use in each iteration
         _seatIds = seats.Select(s => s.Id).ToList();
     }
 
-    // This runs before EACH benchmark iteration
     [IterationSetup]
     public void IterationSetup()
     {
-        var scope = _serviceProvider.CreateScope();
+        using var scope = _serviceProvider.CreateScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
-        // Create a new basket
         var basket = new Basket { BasketCreationDate = DateTime.UtcNow };
         dbContext.Baskets.Add(basket);
         dbContext.SaveChanges();
         _basketId = basket.Id;
 
-        // Find available seats and add them to the basket
-        var seatsToReserve = dbContext.Seats.Where(s => s.EventId == _mainEventId && s.SeatStatus == SeatStatus.FREE)
+        var seatsToReserve = dbContext.Seats
+            .Where(s => s.EventId == _mainEventId && s.SeatStatus == SeatStatus.FREE)
             .Take(SeatsPerBasket)
             .ToList();
 
@@ -95,10 +84,8 @@ public class OrderServiceBenchmarks
             seat.SeatStatus = SeatStatus.IN_BASKET;
             seat.BasketId = _basketId;
         }
-
         dbContext.SaveChanges();
-
-        // Resolve a fresh service instance for this iteration
+        
         _orderService = scope.ServiceProvider.GetRequiredService<IOrderService>();
     }
 
@@ -111,22 +98,24 @@ public class OrderServiceBenchmarks
     [GlobalCleanup]
     public void GlobalCleanup()
     {
-        // Clean up the service provider
         _serviceProvider.Dispose();
     }
+}
 
-    public class FakePaymentService : IPaymentService
+// Moved FakePaymentService outside the main class for better organization
+public class FakePaymentService : IPaymentService
+{
+    public Task<Payment> CreatePaymentAsync()
     {
-        public Task<Payment> CreatePaymentAsync()
+        return Task.FromResult(new Payment
         {
-            return Task.FromResult(new Payment
-            {
-                Id = Guid.NewGuid(), PaymentStatus = PaymentStatus.Successful, PaymentDate = DateTime.UtcNow
-            });
-        }
-
-        public Task UpdatePaymentAsync(PaymentRequestDto requestDto, Guid paymentId) => Task.CompletedTask;
-        public Task<Payment?> GetByIdAsync(Guid id) => Task.FromResult<Payment?>(null);
-        public Task DeletePaymentAsync(Guid id) => Task.CompletedTask;
+            Id = Guid.NewGuid(),
+            PaymentStatus = PaymentStatus.Successful,
+            PaymentDate = DateTime.UtcNow
+        });
     }
+
+    public Task UpdatePaymentAsync(PaymentRequestDto requestDto, Guid paymentId) => Task.CompletedTask;
+    public Task<Payment?> GetByIdAsync(Guid id) => Task.FromResult<Payment?>(null);
+    public Task DeletePaymentAsync(Guid id) => Task.CompletedTask;
 }
