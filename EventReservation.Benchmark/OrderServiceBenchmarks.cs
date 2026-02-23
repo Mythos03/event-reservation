@@ -14,9 +14,8 @@ namespace EventReservation.Benchmark;
 [MinColumn, MaxColumn, MeanColumn, MedianColumn]
 public class OrderServiceBenchmarks
 {
-    // --- Corrected Field Initializations ---
     private ServiceProvider _serviceProvider = null!;
-    private Guid _mainEventId; // Guid is a value type and cannot be null
+    private Guid _mainEventId;
     private List<Guid> _seatIds = null!;
     private IOrderService _orderService = null!;
     private Guid _basketId;
@@ -102,7 +101,6 @@ public class OrderServiceBenchmarks
     }
 }
 
-// Moved FakePaymentService outside the main class for better organization
 public class FakePaymentService : IPaymentService
 {
     public Task<Payment> CreatePaymentAsync()

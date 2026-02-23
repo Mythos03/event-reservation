@@ -91,37 +91,4 @@ public class BasketService : IBasketService
         }
         await _basketRepository.UpdateBasketAsync(basket);
     }
-
-    /*public async Task<List<ReservationResponseDto>> ReserveSeatsInBasket(Guid basketId)
-    {
-        var basket = await _basketRepository.GetBasketAsync(basketId);
-
-        if (basket == null)
-        {
-            throw new ArgumentException("Basket not found", nameof(basketId));
-        }
-
-        var createdReservations = new List<ReservationResponseDto>();
-        
-        var seatsToReserve = basket.Seats.ToList();
-
-        foreach (var seat in seatsToReserve)
-        {
-            var reservationRequest = new ReservationRequestDto
-            {
-                SeatId = seat.Id,
-            };
-            
-            var newReservation = await _reservationService.CreateReservationAsync(reservationRequest);
-            createdReservations.Add(newReservation);
-            
-            seat.BasketId = null;
-            seat.SeatStatus = SeatStatus.RESERVED;
-            await _seatService.UpdateAsync(seat);
-        }
-        
-        await _basketRepository.DeleteBasketAsync(basket);
-
-        return createdReservations;
-    }*/
 }

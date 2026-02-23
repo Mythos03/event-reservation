@@ -1,13 +1,12 @@
 import http from 'k6/http';
 import { check, sleep, group } from 'k6';
-import { vu } from 'k6/execution'; // Import the vu module to get the virtual user's ID
+import { vu } from 'k6/execution';
 
-// --- TEST CONFIGURATION ---
 // Simulates 25 concurrent users for a duration of 5 minutes.
 export const options = {
   vus: 25,
   duration: '5m',
-  teardownTimeout: '2m', // Give teardown plenty of time to run
+  teardownTimeout: '2m',
   thresholds: {
     // 95% of requests must complete below 1.5 seconds.
     'http_req_duration': ['p(95)<1500'],
@@ -18,13 +17,9 @@ export const options = {
   },
 };
 
-const API_BASE_URL = 'http://localhost:5130'; // Your base URL and port
+const API_BASE_URL = 'http://localhost:5130';
 
-// ===================================================================================
-//  1. SETUP: This function now creates one seat for each virtual user.
-// ===================================================================================
 export function setup() {
-  // --- MODIFIED: Log message updated for clarity ---
   console.log(`--- Setting up test data: Creating a new Event with ${options.vus} seats ---`);
 
   // Calculate a date 2 months from now
@@ -35,7 +30,6 @@ export function setup() {
     name: `K6 Load Test Event - ${new Date().toISOString()}`,
     description: 'An event created specifically for this k6 load test.',
     eventDate: eventDate.toISOString(),
-    // --- MODIFIED: Create exactly one seat per virtual user ---
     seatsToCreate: options.vus,
   });
 
@@ -45,14 +39,11 @@ export function setup() {
   check(res, { 'setup: event created successfully': (r) => r.status === 201 });
 
   const eventData = res.json();
-  console.log(`✅ Setup complete. Test will use Event ID: ${eventData.id}`);
+  console.log(`Setup complete. Test will use Event ID: ${eventData.id}`);
 
   return { eventId: eventData.id };
 }
 
-// ===================================================================================
-//  2. VIRTUAL USER SCRIPT: Each VU now reserves its own dedicated seat.
-// ===================================================================================
 export default function (data) {
   group('1. Browse and View Event', function () {
     const allEventsRes = http.get(`${API_BASE_URL}/api/Event`);
@@ -73,15 +64,10 @@ export default function (data) {
     }
     const eventDetails = eventDetailsRes.json();
 
-    // --- ✅ ADDED: DEBUG LOG ---
-    // The first user on its first iteration will print the first seat object.
-    // This allows you to inspect the exact structure and property names in the JSON.
     if (vu.idInTest === 1 && vu.iterationInScenario === 0) {
         console.log('DEBUG: First seat object received from API:', JSON.stringify(eventDetails.seats[0]));
     }
 
-    // --- ✅ SOLUTION: MAKE THE LOOKUP MORE ROBUST ---
-    // This now checks for 'seatNumber' (camelCase) or 'SeatNumber' (PascalCase).
     const mySeat = eventDetails.seats.find(s => (s.seatNumber || s.SeatNumber) === vu.idInTest);
 
 
@@ -90,7 +76,6 @@ export default function (data) {
         return;
     }
 
-    // Step 4: Create a new basket with the chosen seat
     const basketPayload = JSON.stringify({ seatIds: [mySeat.id] });
     const params = { headers: { 'Content-Type': 'application/json' } };
     const basketRes = http.post(`${API_BASE_URL}/api/Basket`, basketPayload, params);
@@ -104,10 +89,6 @@ export default function (data) {
   if (basketId) {
     group('3. Create Order from Basket', function () {
       const orderRes = http.post(`${API_BASE_URL}/api/Order/create-from-basket/${basketId}`);
-
-      // --- MODIFIED: Stricter check for success ---
-      // Since each VU has its own seat, we expect every transaction to succeed.
-      // A 409 Conflict would now be an unexpected error.
       check(orderRes, { 'POST create order status is 201': (r) => r.status === 201 });
     });
   }
@@ -115,15 +96,12 @@ export default function (data) {
   sleep(2);
 }
 
-// ===================================================================================
-//  3. TEARDOWN: This function remains the same.
-// ===================================================================================
 export function teardown(data) {
   console.log(`--- Tearing down test data: Deleting Event ID: ${data.eventId} ---`);
 
   const res = http.del(`${API_BASE_URL}/api/Event/${data.eventId}`);
   check(res, { 'teardown: event deleted successfully': (r) => r.status === 204 });
 
-  console.log('✅ Teardown complete.');
+  console.log('Teardown complete.');
 }
 
